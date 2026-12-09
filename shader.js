@@ -109,15 +109,15 @@ console.log("canvas height: " + gl.canvas.height);
 // cento 2d points
 let positions = [];
 let n_points = gl.canvas.width*10;
-let freq = 10.0; //hz
+let freq = 4.0; //hz
 let period = 1/freq; //s
 let dt = 1/n_points;
-let phase = 0;//Math.PI;
+let phase = Math.PI;
 
 for(let t = 0; t < 1; t+=dt)
 {
     x = t*gl.canvas.width;
-    y = Math.sin(2*Math.PI*freq*t + phase)*gl.canvas.height/2 + 200;
+    y = Math.sin(2*Math.PI*freq*t + phase)*gl.canvas.height/2 + gl.canvas.height/2;
     console.log("x: " + x + " -- y: " + y);
     positions.push(x); positions.push(y);
 }
